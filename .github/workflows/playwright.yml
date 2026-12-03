@@ -14,8 +14,8 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.x"
-      - run: pip3 install pandas pytz
+          python-version: "3.13"
+      - run: pip3 install -r requirements.txt
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*
