@@ -202,7 +202,7 @@ for column_name in columns_to_check_type:
     df.fillna({column_name: 0}, inplace=True)
 
 # rename heart status values:
-df["wait_list_type"] = df["wait_list_type"].replace(
+df["wait_list_type"] = df["wait_list_type"].astype(str).replace(
     {
         "Heart: Status 1A": "Heart Status 1A",
         "Heart: Status 1B": "Heart Status 1B",

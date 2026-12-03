@@ -213,7 +213,7 @@ for column_name in columns_to_check_type:
 
 
 # rename heart status values:
-df["wait_list_type"] = df["wait_list_type"].replace(
+df["wait_list_type"] = df["wait_list_type"].astype(str).replace(
     {
         "Heart: Adult Status 1": "Adult Status 1",
         "Heart: Adult Status 2": "Adult Status 2",
