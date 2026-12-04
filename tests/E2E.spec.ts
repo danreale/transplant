@@ -638,21 +638,21 @@ test.describe("End To End Tests", () => {
   test("Verify Region Counts and Trends", async ({ page }) => {
     // for a specific day, check all region counts and trends
     // do this for each wait list type, 1a, 1b, 2, 7 and check all numbers
-    await chooseDate(page, "2024", "11", "04");
+    await chooseDate(page, "2026", "10", "07");
 
     await expect(page.getByTestId("waitListType")).toHaveValue("All Types");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-A")
-    ).toHaveText("11");
+    ).toHaveText("13");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-B")
-    ).toHaveText("9");
+    ).toHaveText("10");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-AB")
-    ).toHaveText("0");
+    ).toHaveText("1");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-O")
-    ).toHaveText("28");
+    ).toHaveText("24");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-All")
     ).toHaveText("48");
@@ -667,19 +667,19 @@ test.describe("End To End Tests", () => {
     );
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-A")
-    ).toHaveText("3");
+    ).toHaveText("4");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-B")
-    ).toHaveText("6");
+    ).toHaveText("4");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-AB")
     ).toHaveText("0");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-O")
-    ).toHaveText("7");
+    ).toHaveText("9");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-All")
-    ).toHaveText("16");
+    ).toHaveText("17");
 
     await page.getByTestId("waitListType").selectOption("Heart Status 1B");
     await page.waitForTimeout(1000);
@@ -691,19 +691,19 @@ test.describe("End To End Tests", () => {
     );
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-A")
-    ).toHaveText("2");
+    ).toHaveText("7");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-B")
-    ).toHaveText("3");
+    ).toHaveText("2");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-AB")
     ).toHaveText("0");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-O")
-    ).toHaveText("14");
+    ).toHaveText("8");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-All")
-    ).toHaveText("19");
+    ).toHaveText("17");
 
     await page.getByTestId("waitListType").selectOption("Heart Status 2");
     await page.waitForTimeout(1000);
@@ -715,19 +715,19 @@ test.describe("End To End Tests", () => {
     );
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-A")
-    ).toHaveText("3");
+    ).toHaveText("0");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-B")
-    ).toHaveText("0");
+    ).toHaveText("1");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-AB")
-    ).toHaveText("0");
+    ).toHaveText("1");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-O")
-    ).toHaveText("2");
+    ).toHaveText("4");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-All")
-    ).toHaveText("5");
+    ).toHaveText("6");
 
     await page
       .getByTestId("waitListType")
@@ -741,16 +741,16 @@ test.describe("End To End Tests", () => {
     );
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-A")
-    ).toHaveText("3");
+    ).toHaveText("2");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-B")
-    ).toHaveText("0");
+    ).toHaveText("3");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-AB")
     ).toHaveText("0");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-O")
-    ).toHaveText("5");
+    ).toHaveText("3");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-All")
     ).toHaveText("8");
@@ -763,22 +763,22 @@ test.describe("End To End Tests", () => {
     );
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-A")
-    ).toHaveText("11");
+    ).toHaveText("13");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-B")
-    ).toHaveText("9");
+    ).toHaveText("10");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-AB")
-    ).toHaveText("0");
+    ).toHaveText("1");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-O")
-    ).toHaveText("28");
+    ).toHaveText("24");
     await expect(
       page.getByTestId("region-2-section").getByTestId("count-All")
     ).toHaveText("48");
   });
   test("Verify Blood Type Wait List Times", async ({ page }) => {
-    await chooseDate(page, "2024", "11", "04");
+    await chooseDate(page, "2026", "10", "07");
 
     await expect(page.getByTestId("waitListType")).toHaveValue("All Types");
     await page.getByTestId("waitListType").selectOption("Heart Status 1A");
@@ -796,7 +796,7 @@ test.describe("End To End Tests", () => {
       .click();
     await expect(page.getByTestId("popover-A")).toBeVisible();
 
-    await checkWaitListTimes(page, [3, 0, 1, 1, 1, 0, 0, 0, 0]);
+    await checkWaitListTimes(page, [4, 1, 1, 1, 0, 1, 0, 0, 0]);
 
     await page
       .getByTestId("region-2-section")
@@ -810,7 +810,7 @@ test.describe("End To End Tests", () => {
       .click();
     await expect(page.getByTestId("popover-B")).toBeVisible();
 
-    await checkWaitListTimes(page, [6, 1, 2, 1, 2, 0, 0, 0, 0]);
+    await checkWaitListTimes(page, [4, 0, 1, 1, 1, 1, 0, 0, 0]);
 
     await page
       .getByTestId("region-2-section")
@@ -838,7 +838,7 @@ test.describe("End To End Tests", () => {
       .click();
     await expect(page.getByTestId("popover-O")).toBeVisible();
 
-    await checkWaitListTimes(page, [7, 0, 4, 0, 2, 0, 0, 1, 0]);
+    await checkWaitListTimes(page, [9, 3, 1, 3, 1, 0, 0, 1, 0]);
 
     await page
       .getByTestId("region-2-section")
@@ -852,7 +852,7 @@ test.describe("End To End Tests", () => {
       .click();
     await expect(page.getByTestId("popover-All")).toBeVisible();
 
-    await checkWaitListTimes(page, [16, 1, 7, 2, 5, 0, 0, 1, 0]);
+    await checkWaitListTimes(page, [17, 4, 3, 5, 2, 2, 0, 1, 0]);
 
     await page
       .getByTestId("region-2-section")
